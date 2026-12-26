@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صدقة جارية — غازي وفوزية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#111514;--card:#181d1b;--text:#e3e8e5;--muted:#9aa59f;
+      --accent:#6cb398;--gold:#bfa36e;--border:#27302c;
+      --f:"Cairo",sans-serif;--s:1.06
+    }
+    body.light{
+      --bg:#f5f1e8;--card:#fcfaf5;--text:#222825;--muted:#5c6560;
+      --accent:#2b6b57;--gold:#9b7d46;--border:#ddd4c2
+    }
+    body{margin:0;font-family:var(--f);font-weight:400;color:var(--text);padding-bottom:24px;background:var(--bg)}
+    body.has-nav{padding-bottom:76px}
+
+    /* زخارف متطابقة ومتوسطة في الهوامش الجانبية */
+    .side-margin{
+      display:none;position:fixed;top:62px;bottom:16px;
+      width:calc((100vw - 752px) / 2);
+      pointer-events:none;z-index:1;opacity:.24;
+      align-items:center;justify-content:center;
+    }
+    body.light .side-margin{opacity:.3}
+    .side-margin.right{right:0}
+    .side-margin.left{left:0}
+    .side-stack{
+      display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;
+      height:100%;width:min(210px,90%);
+    }
+    .side-stack svg{width:100%;height:auto;max-height:240px;display:block}
+    @media (min-width:1120px){.side-margin{display:flex}}
+
+    header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--border)}
+    main{position:relative;z-index:5;max-width:720px;margin:auto;padding:14px}
+    .card{
+      position:relative;background:var(--card);border:1px solid var(--border);border-radius:18px;
+      padding:22px 20px;margin-bottom:16px;box-shadow:0 10px 26px rgba(0,0,0,.18);
+    }
+    .card::before{
+      content:"";position:absolute;inset:8px;border:1px solid rgba(191,163,110,.14);border-radius:13px;pointer-events:none;
+    }
+    .ayah-top{margin:0 0 8px;color:var(--gold);font-family:"Amiri",serif;font-weight:400;line-height:1.95;font-size:calc(1.36rem * var(--s))}
+    .ornament{
+      display:flex;align-items:center;justify-content:center;gap:14px;
+      color:var(--gold);margin:14px 0;font-size:1.45rem;opacity:.92;pointer-events:none;
+    }
+    .ornament::before,.ornament::after{
+      content:"";height:1.5px;width:min(120px,24vw);
+      background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.72;
+    }
+    .center{text-align:center}
+    .title{margin:0 0 8px;font-weight:600;font-size:calc(1.45rem * var(--s))}
+    .name{margin:6px 0 2px;font-size:calc(1.16rem * var(--s));font-weight:600}
+    .date{margin:0 0 6px;color:var(--muted);font-size:calc(.92rem * var(--s))}
+    .dua{margin:12px 0 0;color:var(--accent);font-weight:400;line-height:2;font-size:calc(1.12rem * var(--s))}
+    .btn,.outline,.ghost{display:inline-block;text-decoration:none;border-radius:10px;padding:7px 12px;cursor:pointer;font-family:inherit;font-weight:600;font-size:calc(.92rem * var(--s))}
+    .btn{background:var(--accent);color:#0f1613;border:0}
+    body.light .btn{color:#fff}
+    .outline{background:none;color:var(--text);border:1px solid var(--border)}
+    .ghost{background:none;color:var(--accent);border:1px solid var(--accent);display:none}
+    .ghost.show{display:inline-block}
+    select{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:6px 8px;font-family:inherit;font-size:calc(.9rem * var(--s))}
+    .go{margin-top:16px;padding:10px 24px;font-size:calc(1.02rem * var(--s))}
+    .item{padding:14px 0;border-bottom:1px solid var(--border);line-height:2;font-weight:400;font-size:calc(1.1rem * var(--s))}
+    .item:last-child{border-bottom:0}
+    .lbl{display:block;color:var(--accent);font-weight:600;margin-bottom:6px;font-size:calc(1.02rem * var(--s))}
+    .lbl-lg{font-size:calc(1.24rem * var(--s));line-height:1.95;font-weight:400}
+    .sub{display:block;color:var(--muted);font-size:calc(.86rem * var(--s));margin-bottom:8px}
+    .panel{display:none}
+    .panel.active{display:block}
+    nav{display:none;position:fixed;bottom:0;left:0;right:0;grid-template-columns:1fr 1fr;background:var(--card);border-top:1px solid var(--border);z-index:20}
+    nav.show{display:grid}
+    nav button{border:0;background:none;color:var(--muted);padding:13px;font-family:inherit;font-size:calc(1rem * var(--s));cursor:pointer}
+    nav button.active{color:var(--accent);font-weight:600}
+    .row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--border);font-size:calc(1.1rem * var(--s))}
+    .row:last-child{border-bottom:0}
+    .surah-link{background:none;border:0;color:var(--text);font-family:inherit;font-size:inherit;font-weight:600;cursor:pointer;padding:0;text-align:right}
+    .surah-link:hover{color:var(--accent)}
+    .surah-box{
+      font-family:"Amiri",serif;
+      font-weight:400;
+      font-synthesis-weight:none;
+      font-size:calc(1.18rem * var(--s));
+      line-height:2.55;
+      word-spacing:2px;
+      color:var(--text);
+      margin:14px 0;
+      text-align:center;
+    }
+    .surah-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+    textarea{width:100%;min-height:120px;box-sizing:border-box;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:10px;font-family:"Amiri",serif;font-weight:400;font-size:1.05rem;line-height:2;margin-top:10px}
+  </style>
+</head>
+<body>
+  <div class="side-margin right" aria-hidden="true">
+    <div class="side-stack" data-side-ornament></div>
+  </div>
+  <div class="side-margin left" aria-hidden="true">
+    <div class="side-stack" data-side-ornament></div>
+  </div>
+
+  <header>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <button type="button" class="btn" id="themeBtn" onclick="toggleTheme()">وضع فاتح</button>
+      <select id="fontSel" onchange="setFont(this.value)">
+        <option value="cairo">Cairo</option>
+        <option value="amiri">Amiri</option>
+        <option value="ibm">IBM Plex Sans</option>
+        <option value="tajawal">Tajawal</option>
+      </select>
+      <button type="button" class="outline" onclick="chg(-0.1)">خط -</button>
+      <button type="button" class="outline" onclick="chg(0.1)">خط +</button>
+    </div>
+    <button type="button" id="homeBtn" class="ghost" onclick="go('home')">الرئيسية</button>
+  </header>
+
+  <main>
+    <section id="home" class="panel active">
+      <div class="card center">
+        <p class="ayah-top">﴿وَاخْفِضْ لَهُمَا جَنَاحَ الذُّلِّ مِنَ الرَّحْمَةِ وَقُل رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾</p>
+        <div class="ornament">❖</div>
+        <h2 class="title">صدقة جارية على روح</h2>
+        <p class="name">المرحوم غازي محمد غازي بريم</p>
+        <p class="date">توفي في 10 أكتوبر 2026</p>
+        <p class="name">المرحومة فوزية عبد العزيز يوسف</p>
+        <p class="date">توفيت في 3 سبتمبر 2000</p>
+        <div class="ornament">✦</div>
+        <p class="dua">اللهم اغفر لهما وارحمهما، واعفُ عنهما وعافِهما، وأكرم نُزُلهما، ووسِّع مُدخلهما، واغسلهما بالماء والثلج والبرد، ونقِّهما من الخطايا كما يُنقى الثوب الأبيض من الدنس، وأبدلهما دارًا خيرًا من دارهما، وأهلًا خيرًا من أهلهما، وقِهما فتنة القبر وعذاب النار.</p>
+        <button type="button" id="duaGoBtn" class="btn go" onclick="go('dua')">الدعاء ←</button>
+      </div>
+    </section>
+
+    <section id="dua" class="panel">
+      <div class="card">
+        <h3>أدعية مأثورة للوالدين والمتوفى</h3>
+        <div class="ornament">❖</div>
+        <div class="item"><span class="lbl">دعاء التثبيت والرحمة</span>اللهم إنهما في ذمتك وحبل جوارك، فقِهما من فتنة القبر وعذاب النار، وأنت أهل الوفاء والحق، فاغفر لهما وارحمهما إنك أنت الغفور الرحيم.</div>
+        <div class="item"><span class="lbl">دعاء العموم</span>اللهم اغفر لحيّنا وميّتنا، وشاهدنا وغائبنا، وصغيرنا وكبيرنا، وذكرنا وأنثانا؛ اللهم من أحييته منا فأحيه على الإسلام، ومن توفيته منا فتوفّه على الإيمان، اللهم لا تحرمنا أجرهما ولا تضلّنا بعدهما.</div>
+        <div class="item"><span class="lbl">دعاء الإحسان والتجاوز</span>اللهم إنهما عبداك، ابنا عبديك، كانا يشهدان أن لا إله إلا أنت وحدك لا شريك لك، وأن محمدًا عبدك ورسولك، وأنت أعلم بهما؛ اللهم إن كانا محسنين فزد في إحسانهما، وإن كانا مسيئين فتجاوز عن سيئاتهما. اللهم لا تحرمنا أجرهما ولا تفتنّا بعدهما.</div>
+        <div class="item"><span class="lbl">دعاء الشفاعة</span>اللهم أنت ربّهما، وأنت خلقتهما، وأنت هديتهما للإسلام، وأنت قبضت روحيهما، وأنت أعلم بسرّهما وعلانيتهما، جئنا شفعاء فاغفر لهما.</div>
+        <div class="item"><span class="lbl">السكينة ونور القبر</span>اللهم املأ قبورهما بالرضا والنور والفسحة والسرور، واجعل قبورهما روضةً من رياض الجنة ولا تجعلهما حفرةً من حفر النار. اللهم آنِس وحشتهما، ولقّنهما حجتهما، وثبّت على الصراط أقدامهما. اللهم اجعل عن يمينهما نورًا، وعن شمالهما نورًا، ومن فوقهما نورًا ومن تحتهما نورًا، وابعثهما آمنين مطمئنين.</div>
+        <div class="center"><button type="button" class="btn go" onclick="go('selected')">سور مختارة ←</button></div>
+      </div>
+    </section>
+
+    <section id="selected" class="panel">
+      <div class="card">
+        <h3>السور والمواضع المختارة (حسب ترتيب المصحف)</h3>
+        <div class="ornament">❖</div>
+        <div class="row"><button type="button" class="surah-link" onclick="openSurah('fatiha')">الفاتحة</button><span>1 — 7 آيات ←</span></div>
+        <div class="row"><button type="button" class="surah-link" onclick="openSurah('kursi')">آية الكرسي</button><span>البقرة — 255 ←</span></div>
+        <div class="row"><button type="button" class="surah-link" onclick="openSurah('yasin')">يس</button><span>36 — 83 آية ←</span></div>
+        <div class="row"><button type="button" class="surah-link" onclick="openSurah('mulk')">الملك</button><span>67 — 30 آية ←</span></div>
+        <div class="row"><button type="button" class="surah-link" onclick="openSurah('ikhlas')">الإخلاص</button><span>112 — 4 آيات ←</span></div>
+        <div class="row"><button type="button" class="surah-link" onclick="openSurah('falaq')">الفلق</button><span>113 — 5 آيات ←</span></div>
+        <div class="row"><button type="button" class="surah-link" onclick="openSurah('nas')">الناس</button><span>114 — 6 آيات ←</span></div>
+      </div>
+    </section>
+
+    <section id="surah-view" class="panel">
+      <div class="card center">
+        <h3 id="surahTitle" class="title"></h3>
+        <p id="surahMeta" class="date"></p>
+        <div class="ornament">✦</div>
+        <div id="surahBody" class="surah-box">جاري التحميل...</div>
+        <div class="surah-tools">
+          <button type="button" class="outline" onclick="reloadCurrentSurah()">تحديث من المصدر</button>
+          <button type="button" class="outline" onclick="toggleManualEditor()">تعديل / لصق نص يدوي</button>
+          <button type="button" class="btn" onclick="go('selected')">→ رجوع إلى السور المختارة</button>
+        </div>
+        <div id="manualEditor" style="display:none;margin-top:12px">
+          <textarea id="manualText" placeholder="الصق النص المراجع هنا..."></textarea>
+          <button type="button" class="btn" style="margin-top:8px" onclick="saveManualSurah()">حفظ النص محليًا</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="adhkar" class="panel">
+      <div class="card">
+        <h3>الأذكار وعداد التسبيح (من 0 إلى 100)</h3>
+        <div class="ornament">❖</div>
+        <div class="item"><span class="lbl">أستغفر الله</span><button type="button" class="btn" data-id="istighfar" onclick="cnt(this)">عدّ (0 / 100)</button> <button type="button" class="outline" onclick="rst('istighfar')">تصفير</button></div>
+        <div class="item"><span class="lbl">سبحان الله وبحمده · سبحان الله العظيم</span><button type="button" class="btn" data-id="subhan_azim" onclick="cnt(this)">عدّ (0 / 100)</button> <button type="button" class="outline" onclick="rst('subhan_azim')">تصفير</button></div>
+        <div class="item"><span class="lbl">الحمد لله</span><button type="button" class="btn" data-id="hamd" onclick="cnt(this)">عدّ (0 / 100)</button> <button type="button" class="outline" onclick="rst('hamd')">تصفير</button></div>
+        <div class="item"><span class="lbl">الله أكبر</span><button type="button" class="btn" data-id="takbir" onclick="cnt(this)">عدّ (0 / 100)</button> <button type="button" class="outline" onclick="rst('takbir')">تصفير</button></div>
+        <div class="item"><span class="lbl">لا إله إلا الله</span><button type="button" class="btn" data-id="tahlil" onclick="cnt(this)">عدّ (0 / 100)</button> <button type="button" class="outline" onclick="rst('tahlil')">تصفير</button></div>
+        <div class="item"><span class="lbl">لا حول ولا قوة إلا بالله</span><button type="button" class="btn" data-id="hawqala" onclick="cnt(this)">عدّ (0 / 100)</button> <button type="button" class="outline" onclick="rst('hawqala')">تصفير</button></div>
+        <div class="item"><span class="lbl">اللهم صل وسلم على سيدنا محمد</span><button type="button" class="btn" data-id="salat" onclick="cnt(this)">عدّ (0 / 100)</button> <button type="button" class="outline" onclick="rst('salat')">تصفير</button></div>
+      </div>
+
+      <div class="card">
+        <div class="item"><span class="lbl lbl-lg">ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار</span><button type="button" class="btn" data-id="rabanna_hasana" onclick="cnt(this)">عدّ (0 / 100)</button> <button type="button" class="outline" onclick="rst('rabanna_hasana')">تصفير</button></div>
+        <div class="item"><span class="lbl lbl-lg">لا إله إلا أنت سبحانك إني كنت من الظالمين</span><span class="sub">دعاء سيدنا يونس</span><button type="button" class="btn" data-id="younus" onclick="cnt(this)">عدّ (0 / 100)</button> <button type="button" class="outline" onclick="rst('younus')">تصفير</button></div>
+      </div>
+    </section>
+
+    <section id="mushaf" class="panel">
+      <div class="card"><h3>المصحف الكامل</h3><div class="ornament">❖</div><p>وحدة مستقلة للمصحف المعتمد مع حفظ آخر صفحة محليًا.</p></div>
+    </section>
+  </main>
+
+  <nav id="nav">
+    <button type="button" id="b-adhkar" onclick="go('adhkar')">الأذكار</button>
+    <button type="button" id="b-mushaf" onclick="go('mushaf')">المصحف</button>
+  </nav>
+
+  <script>
+    var fonts = {cairo:'"Cairo",sans-serif',amiri:'"Amiri",serif',ibm:'"IBM Plex Sans Arabic",sans-serif',tajawal:'"Tajawal",sans-serif'};
+    var scale = 1.06;
+    var currentSurahKey = null;
+
+    var surahs = {
+      fatiha: { title: 'سورة الفاتحة', meta: 'مكية — 7 آيات', endpoint: 'https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=1' },
+      kursi:  { title: 'آية الكرسي',  meta: 'سورة البقرة — الآية 255', endpoint: 'https://api.quran.com/api/v4/verses/by_key/2:255?fields=text_uthmani' },
+      yasin:  { title: 'سورة يس',     meta: 'مكية — 83 آية', endpoint: 'https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=36' },
+      mulk:   { title: 'سورة الملك',  meta: 'مكية — 30 آية', endpoint: 'https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=67' },
+      ikhlas: { title: 'سورة الإخلاص', meta: 'مكية — 4 آيات', endpoint: 'https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=112' },
+      falaq:  { title: 'سورة الفلق',  meta: 'مكية — 5 آيات', endpoint: 'https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=113' },
+      nas:    { title: 'سورة الناس',  meta: 'مكية — 6 آيات', endpoint: 'https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=114' }
+    };
+
+    function buildSideOrnaments() {
+      var svgMarkup =
+        '<svg viewBox="0 0 240 240">' +
+          '<g fill="none" stroke="#bfa36e" stroke-width="1.4">' +
+            '<rect x="14" y="14" width="212" height="212" rx="20" opacity=".45" />' +
+            '<circle cx="120" cy="120" r="82" />' +
+            '<circle cx="120" cy="120" r="56" opacity=".75" />' +
+            '<circle cx="120" cy="120" r="20" />' +
+            '<path d="M120 26 C150 62, 162 94, 120 120 C78 94, 90 62, 120 26 Z" />' +
+            '<path d="M120 214 C150 178, 162 146, 120 120 C78 146, 90 178, 120 214 Z" />' +
+            '<path d="M26 120 C62 90, 94 78, 120 120 C94 162, 62 150, 26 120 Z" />' +
+            '<path d="M214 120 C178 90, 146 78, 120 120 C146 162, 178 150, 214 120 Z" />' +
+            '<polygon points="120,66 135,105 174,120 135,135 120,174 105,135 66,120 105,105" opacity=".8" />' +
+          '</g>' +
+        '</svg>';
+      var boxes = document.querySelectorAll('[data-side-ornament]');
+      for (var i = 0; i < boxes.length; i++) boxes[i].innerHTML = svgMarkup + svgMarkup;
+    }
+
+    function getCachedSurah(key) {
+      try { return localStorage.getItem('surah_txt_' + key) || ''; } catch (e) { return ''; }
+    }
+    function setCachedSurah(key, txt) {
+      try { localStorage.setItem('surah_txt_' + key, txt); } catch (e) {}
+    }
+
+    function formatVerses(verses) {
+      return verses.map(function (v) {
+        var num = (v.verse_key || '').split(':')[1] || '';
+        return v.text_uthmani + (num ? ' ﴿' + num + '﴾' : '');
+      }).join(' ');
+    }
+
+    function fetchSurah(key, force) {
+      var s = surahs[key];
+      var box = document.getElementById('surahBody');
+      var cached = getCachedSurah(key);
+
+      if (cached && !force) {
+        box.textContent = cached;
+        return;
+      }
+
+      box.textContent = 'جاري جلب النص من المصدر...';
+      fetch(s.endpoint)
+        .then(function (res) { if (!res.ok) throw new Error('network'); return res.json(); })
+        .then(function (data) {
+          var text = '';
+          if (data.verse && data.verse.text_uthmani) {
+            text = data.verse.text_uthmani + ' ﴿255﴾';
+          } else if (Array.isArray(data.verses)) {
+            text = formatVerses(data.verses);
+          }
+          if (!text) throw new Error('empty');
+          setCachedSurah(key, text);
+          if (currentSurahKey === key) box.textContent = text;
+        })
+        .catch(function () {
+          if (currentSurahKey === key) {
+            box.textContent = cached || 'تعذّر التحميل الآن. تأكد من الاتصال بالإنترنت أو استخدم «تعديل / لصق نص يدوي».';
+          }
+        });
+    }
+
+    function openSurah(key) {
+      var s = surahs[key];
+      if (!s) return;
+      currentSurahKey = key;
+      document.getElementById('surahTitle').textContent = s.title;
+      document.getElementById('surahMeta').textContent = s.meta;
+      document.getElementById('manualEditor').style.display = 'none';
+      document.getElementById('manualText').value = getCachedSurah(key);
+      go('surah-view');
+      fetchSurah(key, false);
+    }
+
+    function reloadCurrentSurah() {
+      if (currentSurahKey) fetchSurah(currentSurahKey, true);
+    }
+
+    function toggleManualEditor() {
+      var ed = document.getElementById('manualEditor');
+      ed.style.display = (ed.style.display === 'none') ? 'block' : 'none';
+    }
+
+    function saveManualSurah() {
+      if (!currentSurahKey) return;
+      var txt = document.getElementById('manualText').value.trim();
+      if (!txt) return;
+      setCachedSurah(currentSurahKey, txt);
+      document.getElementById('surahBody').textContent = txt;
+      document.getElementById('manualEditor').style.display = 'none';
+    }
+
+    function go(id) {
+      var list = document.querySelectorAll('.panel');
+      for (var i = 0; i < list.length; i++) {
+        list[i].classList.remove('active');
+        list[i].style.setProperty('display', 'none', 'important');
+      }
+      var target = document.getElementById(id);
+      if (target) {
+        target.classList.add('active');
+        target.style.setProperty('display', 'block', 'important');
+      }
+
+      var nav = document.getElementById('nav');
+      var showNav = (id === 'selected' || id === 'surah-view' || id === 'adhkar' || id === 'mushaf');
+      nav.classList.toggle('show', showNav);
+      document.body.classList.toggle('has-nav', showNav);
+
+      var homeBtn = document.getElementById('homeBtn');
+      homeBtn.classList.toggle('show', id !== 'home');
+
+      var nb = document.querySelectorAll('nav button');
+      for (var j = 0; j < nb.length; j++) nb[j].classList.remove('active');
+      var act = document.getElementById('b-' + id);
+      if (act) act.classList.add('active');
+      window.scrollTo(0, 0);
+    }
+    window.go = go;
+
+    function toggleTheme() {
+      document.body.classList.toggle('light');
+      document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? 'وضع داكن' : 'وضع فاتح';
+    }
+    function setFont(k) { document.documentElement.style.setProperty('--f', fonts[k] || fonts.cairo); }
+    function chg(d) { scale = Math.min(1.45, Math.max(0.85, Number((scale + d).toFixed(2)))); document.documentElement.style.setProperty('--s', scale); }
+    function getC(id) { try { return Number(localStorage.getItem('c_' + id) || 0); } catch (e) { return 0; } }
+    function setC(id, v) { try { localStorage.setItem('c_' + id, String(v)); } catch (e) {} }
+    function sync() {
+      var b = document.querySelectorAll('[data-id]');
+      for (var i = 0; i < b.length; i++) b[i].textContent = 'عدّ (' + getC(b[i].dataset.id) + ' / 100)';
+    }
+    function cnt(b) { setC(b.dataset.id, Math.min(100, getC(b.dataset.id) + 1)); sync(); }
+    function rst(id) { setC(id, 0); sync(); }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var duaBtn = document.getElementById('duaGoBtn');
+      if (duaBtn) duaBtn.addEventListener('click', function () { go('dua'); });
+    });
+
+    buildSideOrnaments();
+    sync();
+  </script>
+</body>
+</html>
